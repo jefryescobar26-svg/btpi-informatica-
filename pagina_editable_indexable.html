@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Página editable - Mi Sitio</title>
+  <meta name="description" content="Página de ejemplo editable y optimizada para motores de búsqueda. Puedes modificar este contenido en el navegador y descargar el archivo HTML." />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tu-dominio.com/" />
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#0ea5e9;--text:#e6eef8}
+    body{font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;margin:0;background:linear-gradient(180deg,var(--bg),#071029);color:var(--text);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px}
+    .container{max-width:980px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:26px;box-shadow:0 8px 30px rgba(2,6,23,0.7)}
+    header{display:flex;gap:14px;align-items:center}
+    .logo{width:66px;height:66px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#022c3b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;box-shadow:0 6px 18px rgba(14,165,233,0.12)}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:8px 0 18px;color:rgba(230,238,248,0.85)}
+    .card{background:rgba(255,255,255,0.02);padding:18px;border-radius:10px}
+    .editable{padding:14px;border-radius:8px;background:rgba(255,255,255,0.01);min-height:120px}
+    .controls{display:flex;gap:10px;margin-top:12px}
+    button{background:var(--accent);border:none;color:#022;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+    footer{margin-top:18px;font-size:13px;color:rgba(230,238,248,0.6)}
+    .hint{font-size:13px;color:rgba(230,238,248,0.55);margin-top:4px}
+    @media (max-width:600px){.container{padding:18px}h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="container" id="page-root">
+    <header>
+      <div class="logo">BTPI</div>
+      <div>
+        <h1 contenteditable="true" class="editable" id="site-title">BTPI INFORMATICA</h1>
+        <p class="lead" contenteditable="true" id="site-subtitle">Soluciones y recursos de informática — editable directamente desde tu navegador.</p>
+      </div>
+    </header>
+
+    <main style="margin-top:18px">
+      <section class="card">
+        <h2 contenteditable="true" class="editable" id="section-title">Bienvenido</h2>
+        <div contenteditable="true" class="editable" id="main-content">
+          <p>Esta es una página HTML simple preparada para ser indexada por Google y para que puedas editar su contenido en cualquier momento desde el navegador. Modifica títulos, párrafos o imágenes, y guarda tu versión.</p>
+          <ul>
+            <li>Editar contenido: haz clic en cualquier texto y escribe.</li>
+            <li>Descargar: usa el botón "Guardar HTML" para bajar la página modificada.</li>
+            <li>Publicar en la web: sube el archivo a GitHub Pages, Netlify o tu hosting preferido.</li>
+          </ul>
+        </div>
+        <div class="controls">
+          <button id="save-btn">Guardar HTML</button>
+          <button class="secondary" id="reset-btn">Restaurar versión original</button>
+          <button class="secondary" id="view-source">Ver código fuente</button>
+        </div>
+        <div class="hint">Tip: para que Google indexe tu página, publícala en un dominio público (ej. GitHub Pages) y añade la URL a Google Search Console.</div>
+      </section>
+
+      <section style="margin-top:14px" class="card">
+        <h3>Cómo hacerla indexable en Google</h3>
+        <ol>
+          <li>Publica el archivo en un dominio público (GitHub Pages, Netlify o tu hosting).</li>
+          <li>Crea un sitemap.xml y súbelo a la raíz del sitio o usa Search Console para indicar la URL.</li>
+          <li>En Google Search Console, pide indexación (inspeccionar URL → Solicitar indexación).</li>
+          <li>Comparte enlaces hacía la página desde otras webs o redes sociales para acelerar el descubrimiento.</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Generado automáticamente — editable y descargable.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Guardar versión original para restaurar
+    const original = document.getElementById('page-root').innerHTML;
+
+    // Descargar el HTML actual como archivo
+    function download(filename, text) {
+      const element = document.createElement('a');
+      element.setAttribute('href', 'data:text/html;charset=utf-8,' + encodeURIComponent(text));
+      element.setAttribute('download', filename);
+      element.style.display = 'none';
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+
+    document.getElementById('save-btn').addEventListener('click', ()=>{
+      // Recreate full HTML file to download
+      const doc = `<!doctype html>\n<html lang="es">\n${document.getElementsByTagName('html')[0].innerHTML}`;
+      // Ensure proper doctype + trim
+      download('mi_pagina_editable.html', doc);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', ()=>{
+      if(confirm('¿Deseas restaurar la versión original? Los cambios no guardados se perderán.')){
+        document.getElementById('page-root').innerHTML = original;
+      }
+    });
+
+    document.getElementById('view-source').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n<html lang="es">\n' + document.getElementsByTagName('html')[0].innerHTML;
+      const w = window.open('', '_blank');
+      w.document.open();
+      w.document.write('<pre style="white-space:pre-wrap;word-wrap:break-word;">'+escapeHtml(html)+'</pre>');
+      w.document.close();
+    });
+
+    function escapeHtml(unsafe) {
+      return unsafe.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+
+    // Accessibility: allow keyboard focus for contenteditable areas
+    document.querySelectorAll('[contenteditable]').forEach(el=>{
+      el.setAttribute('tabindex', '0');
+    });
+  </script>
+</body>
+</html>
